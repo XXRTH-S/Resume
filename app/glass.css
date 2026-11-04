@@ -1,0 +1,24 @@
+/* Glass surfaces: opaque fallback first, transparency only when supported. */
+:root{--glass:#142231;--glass-soft:#17283a;--glass-edge:#ffffff24;--glass-shadow:0 16px 48px #020a1938;--glass-shine:#ffffff12;--glow-a:#257d8240;--glow-b:#5257ae30}
+:root[data-theme=light]{--glass:#f2f8fc;--glass-soft:#eaf3fa;--glass-edge:#ffffffd9;--glass-shadow:0 16px 48px #32557a14;--glass-shine:#ffffffcc;--glow-a:#6fe0c838;--glow-b:#9baaf03b}
+body{background-image:radial-gradient(ellipse at 5% 12%,var(--glow-a),transparent 42%),radial-gradient(ellipse at 95% 35%,var(--glow-b),transparent 45%),radial-gradient(ellipse at 30% 85%,var(--glow-a),transparent 40%);background-size:100% 100%;background-repeat:no-repeat}
+.header.header{background:var(--glass);border-bottom:1px solid var(--glass-edge);box-shadow:0 4px 30px #07172908}
+:is(.project-card,.skill-card,.system-explorer,.contact,.filters,dialog){background:var(--glass);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-shine),var(--glass-shadow)}
+.project-card.project-card,.skill-card.skill-card{border-radius:22px}
+.system-explorer.system-explorer,.contact.contact{border-radius:26px}
+.about-section.about-section{background:transparent;border-color:var(--border)}
+.stack-bar.stack-bar{background:var(--glass);border-color:var(--glass-edge)}
+.system-top,.system-bottom{background:transparent}
+.system-map button,.project-visual>svg,.tags>span{background:var(--glass-soft)}
+.hero-copy.hero-copy{background:linear-gradient(135deg,var(--glass-shine),transparent 75%);border:1px solid var(--glass-edge);border-radius:24px}
+:is(.project-card,.skill-card):hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--glass-edge));box-shadow:inset 0 1px 0 var(--glass-shine),0 20px 50px #07172924}
+.resume-chat .chat-panel{background:var(--glass);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-shine)}
+.resume-chat .chat-header,.resume-chat .chat-tools{background:transparent}
+.resume-chat .cat-caption{background:var(--glass);border-color:var(--glass-edge)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :root{--glass:#102032b8;--glass-soft:#24374d91}
+ :root[data-theme=light]{--glass:#ffffffa8;--glass-soft:#ffffff80}
+ .header.header,.stack-bar.stack-bar,.project-card,.skill-card,.system-explorer,.contact,.filters,dialog,.resume-chat .chat-panel,.resume-chat .cat-caption{-webkit-backdrop-filter:blur(18px) saturate(135%);backdrop-filter:blur(18px) saturate(135%)}
+}
+@media(max-width:760px){.nav.open{background:var(--surface);border:1px solid var(--border);box-shadow:var(--glass-shadow)}.project-card,.skill-card{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
+@media(prefers-reduced-transparency:reduce){:root{--glass:#142231;--glass-soft:#17283a}:root[data-theme=light]{--glass:#f2f8fc;--glass-soft:#eaf3fa}.header.header,.stack-bar.stack-bar,.project-card,.skill-card,.system-explorer,.contact,.filters,dialog,.resume-chat .chat-panel,.resume-chat .cat-caption{-webkit-backdrop-filter:none;backdrop-filter:none}}

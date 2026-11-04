@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './glass.css';
 import { Prompt } from 'next/font/google';
 const thaiFont = Prompt({ subsets: ['thai', 'latin'], weight: ['400', '500', '600', '700'], display: 'swap', variable: '--font-thai' });
 import { LanguageProvider } from './Language';
