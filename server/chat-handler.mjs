@@ -41,11 +41,12 @@ export function createChatHandler(complete = requestCompletion, env = process.en
     if (!Array.isArray(messages) || !messages.length || messages.length > 9 || messages.at(-1)?.role !== 'user' ||
         messages.some((m, i) => !m || m.role !== (i % 2 === 0 ? 'user' : 'assistant') || typeof m.content !== 'string' || !m.content.trim() || m.content.length > (m.role === 'user' ? 1000 : 5000)) ||
         messages.reduce((n, m) => n + m.content.length, 0) > 10000) return json(400, { error: 'ข้อความยาวเกินไปหรือรูปแบบไม่ถูกต้อง / Invalid or oversized conversation' });
+    // Reviewed answers never reach the provider, so they do not use the quota.
+    const verified = verifiedAnswer(messages);
+    if (verified) return json(200, { answer: verified });
     if (!reserve(env.VERCEL === '1' ? (req.headers.get('x-vercel-forwarded-for') || 'unknown') : 'local')) {
       return json(429, { error: 'พักสักครู่แล้วลองใหม่ หากโควตาวันนี้หมด กรุณาติดต่อทางอีเมล / Please try later or contact by email.' });
     }
-    const verified = verifiedAnswer(messages);
-    if (verified) return json(200, { answer: verified });
     active++;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
