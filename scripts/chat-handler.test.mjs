@@ -35,3 +35,9 @@ test('does not expose provider errors or credentials', async () => {
   assert.equal(response.status, 503);
   assert.equal((await response.text()).includes('test-only'), false);
 });
+test('reviewed answers do not use up the model request quota', async () => {
+  const handler = createChatHandler(success, env);
+  const reviewed = { messages: [{ role: 'user', content: 'ตอนนี้ทำงานอะไรอยู่?' }] };
+  for (let i = 0; i < 6; i++) assert.equal((await handler(request(reviewed))).status, 200);
+  assert.equal((await handler(request())).status, 200);
+});

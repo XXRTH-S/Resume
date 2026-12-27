@@ -2,6 +2,8 @@
 
 `bubble-fluffy-atlas.png` is the current 1254 x 1254 transparent PNG atlas, made with the built-in Imagegen tool without supplying the previous cartoon references. Bubble now has plush charcoal-gray fur, rounded cheeks, a white chest tuft, proportionate eyes, and a pink nose. This is an original design direction, not a claim of legal clearance or guaranteed uniqueness.
 
+The site loads `bubble-fluffy-atlas.webp`, a 620 x 620 copy of that master with the same 2 x 2 layout. After changing the PNG, regenerate the WebP at the same size.
+
 ## Animation
 
 Four equal cells, in reading order: seated idle, relaxed blink, laptop typing with the first paw raised, laptop typing with the alternate paw raised. The bottom pair alternates during an API request and briefly when the answer arrives. Pause and reduced-motion settings keep a still frame. Desktop size is 124px; mobile remains 80px, with a soft white CSS shadow. This is a 2D sprite mascot, not a rigged 3D model.

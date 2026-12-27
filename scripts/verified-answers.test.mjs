@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { verifiedAnswer } from '../server/verified-answers.mjs';
+import { resume } from '../server/resume.mjs';
+import { readFileSync } from 'node:fs';
+const suggested = JSON.parse(readFileSync(new URL('../app/suggested-questions.json', import.meta.url), 'utf8'));
 import { createChatHandler } from '../server/chat-handler.mjs';
 const ask = content => verifiedAnswer([{ role: 'user', content }]);
 
@@ -26,4 +29,26 @@ test('verified question returns through API without provider request', async () 
   const response = await handler(new Request('https://example.test/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: 'ตอนนี้ทำงานอะไรอยู่?' }] }) }));
   assert.equal(response.status, 200);
   assert.match((await response.json()).answer, /Full-Stack Developer/);
+});
+
+for (const [language, questions] of Object.entries(suggested)) for (const question of questions) {
+  test(`suggested question has a reviewed ${language} answer: ${question}`, () => {
+    const answer = ask(question);
+    assert.ok(answer, 'falls through to the free model');
+    assert.equal(/[\u0e00-\u0e7f]/u.test(answer), language === 'th');
+  });
+}
+test('PM Management answers link to the actual repository', () => {
+  for (const question of ['Tell me about PM Management', 'เล่าเกี่ยวกับโปรเจกต์ PM']) assert.match(ask(question) ?? '', /https:\/\/github\.com\/XXRTH-S\/PM_Workshop_2026/);
+});
+test('English C# answer does not claim documented project or employer use', () => {
+  assert.match(ask('Do you have C# and .NET experience?') ?? '', /not specif/);
+});
+test('compound English questions still reach the model', () => {
+  for (const question of ['What is your current role and salary?', 'Tell me about PM Management and Buzzle', 'Do you have C# and .NET experience at BEM?']) assert.equal(ask(question), null);
+});
+test('Buzzle facts include its public repository', () => {
+  const buzzle = resume.projects.find(project => project.name === 'Buzzle');
+  assert.equal(buzzle.repositoryUrl, 'https://github.com/XXRTH-S/Buzzle_project');
+  assert.doesNotMatch(buzzle.details, /No confirmed public repository/);
 });

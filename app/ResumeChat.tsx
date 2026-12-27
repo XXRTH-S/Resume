@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Pause, Play, Send, Trash2, X } from 'lucide-react';
 import { useLanguage } from './Language';
 import ChatMarkdown from './ChatMarkdown';
+import suggestedQuestions from './suggested-questions.json';
 import './chat.css';
 
 type Message = { role: 'user' | 'assistant'; content: string };
@@ -12,7 +13,7 @@ type Message = { role: 'user' | 'assistant'; content: string };
 export default function ResumeChat() {
   const { language } = useLanguage();
   const text = (en: string, th: string) => language === 'th' ? th : en;
-  const questions = language === 'th' ? ['ตอนนี้ทำงานอะไรอยู่?', 'มีประสบการณ์ C# และ .NET ไหม?', 'เล่าเกี่ยวกับโปรเจกต์ PM', 'มีทักษะอะไรบ้าง?'] : ['What is your current role?', 'Do you have C# and .NET experience?', 'Tell me about PM Management', 'What are your main skills?'];
+  const questions = suggestedQuestions[language];
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState('');
